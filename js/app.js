@@ -532,7 +532,11 @@ async function importFile(file) {
   } catch (e) { say(`<p class="err">${h(e.message || 'No se pudo leer el archivo.')} Puedes escribir los datos a mano.</p>`); }
 }
 const SUBMIT = {
-  async key(f) { await store.unlock($('#k-key').value.trim()); },
+  async key() {
+    const k = $('#k-key').value.trim(), code = setupCode();
+    if (code) { if (k !== $('#k-key2').value.trim()) throw new Error('Las dos claves no son iguales.'); await store.create(code, k); history.replaceState(null, '', location.pathname); }
+    await store.unlock(k);
+  },
   async fp() {
     const f = [...document.querySelectorAll('[data-shot]')].filter(e => e.files[0]), date = $('#p-date').value; if (!f.length) throw new Error('Elige al menos una foto.'); if (date > today()) throw new Error('La fecha no puede ser futura.');
     let n = 0; for (const e of f) { const file = await store.upload(await shrink(e.files[0], store.mode === 'local' ? 700 : 1400)); if (!file) throw new Error('Tu acceso no permite subir fotos. Pide que te inviten como editor.'); await put('progress', Store.uid(), { pid: S.me, date, angle: e.dataset.shot, file, seq: Date.now() + n++ }); }
@@ -641,6 +645,7 @@ function charts() {
   });
 }
 let shown = '';
+const setupCode = () => /^#crear=([0-9a-f]{32})$/.exec(location.hash)?.[1];
 function render() {
   document.documentElement.style.setProperty('--m', MOD[S.view]);
   main.classList.toggle('in', shown !== S.view + S.me); shown = S.view + S.me;
@@ -648,7 +653,8 @@ function render() {
   document.body.classList.toggle('gate', S.status === 'key');
   if (S.status === 'key') {
     if ($('#key')) return; if (dlg.open) closeDlg();
-    main.innerHTML = `<section class="card lockc"><svg class="logo" viewBox="0 0 786 106" role="img" aria-label="ASCEND"><use href="#logo" width="786" height="106"/></svg><h1>Entra al reto</h1><p>Escribe la clave del grupo. Este dispositivo la recuerda y no la vuelve a pedir.</p><form id="key" class="form"><input type="text" name="username" autocomplete="username" value="ascend" hidden><label class="w">Clave del grupo<input id="k-key" type="password" autocomplete="current-password" required></label><p id="ferr" class="err w" role="alert"></p><button class="btn w">Entrar</button></form><p class="s">¿No la tienes? Pídela en el grupo.</p></section>`; return;
+const made = setupCode(), box = (id, t, ac) => `<label class="w">${t}<input id="${id}" type="password" autocomplete="${ac}" required ${made ? 'minlength="10" maxlength="72"' : ''}></label>`;
+    main.innerHTML = `<section class="card lockc"><svg class="logo" viewBox="0 0 786 106" role="img" aria-label="ASCEND"><use href="#logo" width="786" height="106"/></svg><h1>${made ? 'Crea la clave del grupo' : 'Entra al reto'}</h1><p>${made ? 'Es la clave que usarán los cuatro para entrar. Elige una frase larga que puedan recordar y guárdala: solo se crea una vez.' : 'Escribe la clave del grupo. Este dispositivo la recuerda y no la vuelve a pedir.'}</p><form id="key" class="form"><input type="text" name="username" autocomplete="username" value="ascend" hidden>${box('k-key', made ? 'Clave nueva, mínimo 10 caracteres' : 'Clave del grupo', made ? 'new-password' : 'current-password')}${made ? box('k-key2', 'Escríbela otra vez', 'new-password') : ''}<p id="ferr" class="err w" role="alert"></p><button class="btn w">${made ? 'Crear y entrar' : 'Entrar'}</button></form>${made ? '' : '<p class="s">¿No la tienes? Pídela en el grupo.</p>'}</section>`; return;
   }
   if (S.status === 'loading' && LIVE.url && !S.me) { main.innerHTML = '<h1>ASCEND Challenge</h1><p class="s" style="margin-top:10px">Abriendo los datos del reto…</p>'; return; }
   if (!S.me || !person(S.me)) { S.me = null; if (!dlg.open) openDlg('who'); return; }

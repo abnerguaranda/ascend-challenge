@@ -62,6 +62,11 @@
       mode: 'cloud',
       async unlock(k) { await token('password', { email: cfg.user, password: k }); onState('loading'); since = ''; ready = false; await pull(); },
       lock,
+      /* Solo la primera vez: crea la clave del grupo con el código de un solo uso del enlace */
+      async create(code, key) {
+        const r = await fetch(`${cfg.url}/functions/v1/crear-clave`, { method: 'POST', headers: { apikey: cfg.key, 'Content-Type': 'application/json' }, body: JSON.stringify({ code, key }) }).catch(() => { throw net(); });
+        if (!r.ok) throw fail((await r.json().catch(() => ({}))).message || 'No se pudo crear la clave. Intenta de nuevo.');
+      },
       async set(c, id, v) { await write(c, id, v); data[c].set(id, v); push(c); pull(); },
       async del(c, id) { await write(c, id, {}, true); data[c].delete(id); push(c); },
       async upload(blob) {

@@ -12,9 +12,9 @@ Luego entra a http://localhost:8000. Sin configurar la base funciona en **modo l
 
 GitHub Pages muestra la app. Los registros, fotos y PDF viven en Supabase, porque GitHub Pages no guarda datos.
 
-1. Crea un proyecto en Supabase y corre `supabase/setup.sql` en el editor SQL.
-2. En Authentication, Users, agrega un usuario confirmado con el correo que está en `js/config.js`. Su contraseña es la **clave del grupo**. Usa una larga y no la escribas en ningún archivo.
-3. En Authentication, desactiva el registro de usuarios nuevos.
+1. Crea un proyecto en Supabase y corre `supabase/setup.sql` en el editor SQL. Ahí mismo queda cerrado el registro de otras personas.
+2. Publica la función `supabase/functions/crear-clave`. Se usa una vez, con un enlace que termina en `#crear=` y un código. `CODE` es la huella SHA-256 de ese código.
+3. Al abrir ese enlace, una persona del grupo elige la **clave del grupo**. No se escribe en ningún archivo.
 4. Pon la dirección del proyecto y la clave pública (publishable) en `js/config.js`, con `live: true`.
 5. En GitHub: Settings, Pages, Deploy from a branch, `main`, carpeta raíz.
 

@@ -50,3 +50,12 @@ drop policy if exists grupo_ve_archivos on storage.objects;
 drop policy if exists grupo_sube_archivos on storage.objects;
 create policy grupo_ve_archivos on storage.objects for select to authenticated using (bucket_id = 'reto' and (select auth.jwt() ->> 'email') = 'abnerguaranda@users.noreply.github.com');
 create policy grupo_sube_archivos on storage.objects for insert to authenticated with check (bucket_id = 'reto' and (select auth.jwt() ->> 'email') = 'abnerguaranda@users.noreply.github.com');
+
+-- Nadie más puede registrarse en este proyecto: solo existe la cuenta del grupo
+create or replace function private.solo_grupo() returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+  if new.email is distinct from 'abnerguaranda@users.noreply.github.com' then raise exception 'Registro cerrado'; end if;
+  return new;
+end $$;
+drop trigger if exists solo_grupo on auth.users;
+create trigger solo_grupo before insert or update of email on auth.users for each row execute function private.solo_grupo();
