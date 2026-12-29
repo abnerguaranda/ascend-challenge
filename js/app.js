@@ -319,7 +319,7 @@ const VIEWS = {
       <p class="note" style="margin-top:14px">Por definir: el día exacto de la final, quién evalúa, si una lesión permite aplazar la final y hasta cuándo valen las actividades extra de un desempate.</p></section>
     <section class="card c7"><h2 style="margin-bottom:10px">Cómo se calcula</h2><table><tr><th>Indicador</th><th>Puntos, máximo 15 cada uno</th></tr>${(q => [['Reducción de grasa', '2,5 por cada punto porcentual'], ['Rango final de grasa', 'Hasta 12 %: 15. Hasta 15 %: 12. Hasta 18 %: 8. Más de 18 %: 4'], ['Masa libre de grasa', '15 si se conserva. Resta 4 por kg perdido después de 0,5 kg'], ['Cintura', '3 por cada cm reducido'], ['Pliegue', `${fmt(q.foldPerMm)} por cada mm reducido`]])(params()).map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table><p class="s" style="margin-top:12px">Son reglas del juego, no metas de salud. Ante una lesión, enfermedad o dato dudoso, la medición se detiene hasta aclararlo.</p></section>
     <section class="card c5"><h2 style="margin-bottom:12px">Tu perfil y los datos</h2><div class="row">${btn('Cómo funciona', 'dlg:how', 'sm line')}${btn('Ponla como app', 'dlg:install', 'sm line')}${btn('Foto y objetivos', 'dlg:goals', 'sm line')}${btn('Cambiar de persona', 'dlg:who', 'sm line')}${btn('Exportar todo', 'export', 'sm line')}<label class="btn sm line" style="position:relative;cursor:pointer">Importar<input type="file" accept=".json,application/json" data-import style="position:absolute;inset:0;opacity:0;width:100%;cursor:pointer"></label></div>
-      <p class="s" style="margin-top:14px">${store?.mode === 'cloud' ? 'Los datos, fotos y PDF se guardan en la base compartida del grupo. Entra quien tenga la clave.' : store?.mode === 'shared' ? 'Los datos se guardan en la base compartida de esta app. Entran las personas a quienes la compartas.' : 'Estás en modo local: los datos quedan solo en este navegador y no se sincronizan. Usa exportar e importar.'} La elección de persona no lleva contraseña.</p>${store?.mode === 'cloud' ? `<div class="row" style="margin-top:12px">${btn('Salir en este dispositivo', 'lock', 'sm line')}</div>` : ''}</section>
+      <p class="s" style="margin-top:14px">${store?.mode === 'cloud' ? 'Los datos, fotos y PDF se guardan en la base compartida del grupo. Entra quien tenga la clave.' : store?.mode === 'shared' ? 'Los datos se guardan en la base compartida de esta app. Entran las personas a quienes la compartas.' : 'Estás en modo local: los datos quedan solo en este navegador y no se sincronizan. Usa exportar e importar.'} La elección de persona no lleva contraseña.</p>${store?.mode === 'cloud' ? `<div class="row" style="margin-top:12px">${btn('Cambiar la clave del grupo', 'dlg:rekey', 'sm line')}${btn('Salir en este dispositivo', 'lock', 'sm line')}</div>` : ''}</section>
     ${fold('log', 'clock', 'Últimos cambios', 'Lo que ha hecho el grupo', log.length ? logList(log) : empty('Sin cambios todavía.'))}` };
   },
 };
@@ -428,6 +428,7 @@ const srcField = (q, m) => field('m-src-' + q, 'Fuente: equipo usado', m.src?.[q
 const DLG = {
   who: () => ({ t: '¿Quién eres?', b: `<div class="people">${people().map(p => `<button data-act="me:${p.id}">${av(p)}${h(p.name)}</button>`).join('')}</div><p class="s">Este dispositivo recordará tu elección. Puedes cambiarla en Reglas y ajustes.</p>` }),
   how: () => ({ t: 'Cómo funciona el reto', wide: 1, b: `${howSteps()}<div class="row">${btn('Entendido', 'close')}</div>` }),
+  rekey: () => ({ t: 'Cambiar la clave del grupo', b: `<form id="fk" class="form"><p class="w s">Los cuatro entran con esta clave. Al cambiarla, los demás tendrán que escribir la nueva en sus teléfonos.</p><input type="text" name="username" autocomplete="username" value="ascend" hidden><label class="f w">Clave nueva<input id="n-key" type="password" autocomplete="new-password" required minlength="12" maxlength="72"><small>Mínimo 12 caracteres. Una frase de cuatro palabras funciona bien.</small></label><label class="f w">Escríbela otra vez<input id="n-key2" type="password" autocomplete="new-password" required></label><p id="ferr" class="err w" role="alert"></p><button class="btn w">Cambiar la clave</button></form>` }),
   install: () => ({ t: 'Instala la app', wide: 1, b: Install.view(S.phone || (/Android/.test(navigator.userAgent) ? 'android' : 'ios'), S.step || 0) }),
   notes() { const t = todo(S.me), l = [...raw.log].filter(x => x.by !== S.me).sort((a, b) => b.at - a.at).slice(0, 8); return { t: 'Notificaciones', b: `<h3>Pendientes tuyos</h3>${t.length ? todoList(t) : empty('Estás al día. No tienes nada pendiente.')}<h3>Lo último del grupo</h3>${l.length ? logList(l) : empty('Aquí verás lo que hagan los demás.')}` }; },
   photo(id) { const l = eventOf(id), a = l.find(x => x.id === id); if (!a) return null; const ph = photosOf(l), v = l.filter(x => x.st.k === 'verificar' && x.pid !== S.me); return { t: h(a.name), wide: 1, b: `${ph.map(f => f.pdf ? `<a class="btn soft" href="${h(f.u)}" target="_blank" rel="noopener">Abrir el PDF de ${h(person(f.a.pid).name)}</a>` : `<img class="full" src="${h(f.u)}" alt="Evidencia de ${h(a.name)}">`).join('') || '<p class="mut">No hay foto cargada.</p>'}${l.map(x => linkOf(x.result?.link, 'Ver el enlace de ' + h(person(x.pid).name))).join('')}
@@ -532,9 +533,10 @@ async function importFile(file) {
   } catch (e) { say(`<p class="err">${h(e.message || 'No se pudo leer el archivo.')} Puedes escribir los datos a mano.</p>`); }
 }
 const SUBMIT = {
+  async fk() { const k = $('#n-key').value.trim(); checkKey(k, $('#n-key2').value.trim()); await store.rekey(k); closeDlg(); toast('Clave cambiada. Pásala al grupo.'); },
   async key() {
     const k = $('#k-key').value.trim(), code = setupCode();
-    if (code) { if (k !== $('#k-key2').value.trim()) throw new Error('Las dos claves no son iguales.'); await store.create(code, k); history.replaceState(null, '', location.pathname); }
+    if (code) { checkKey(k, $('#k-key2').value.trim()); await store.create(code, k); history.replaceState(null, '', location.pathname); }
     await store.unlock(k);
   },
   async fp() {
@@ -645,6 +647,7 @@ function charts() {
   });
 }
 let shown = '';
+const checkKey = (a, b) => { if (a.length < 12) throw new Error('Usa al menos 12 caracteres.'); if (/^\d+$/.test(a) || new Set(a.toLowerCase()).size < 6) throw new Error('Esa clave es fácil de adivinar. Combina varias palabras.'); if (a !== b) throw new Error('Las dos claves no son iguales.'); };
 const setupCode = () => /^#crear=([0-9a-f]{32})$/.exec(location.hash)?.[1];
 function render() {
   document.documentElement.style.setProperty('--m', MOD[S.view]);
@@ -653,8 +656,8 @@ function render() {
   document.body.classList.toggle('gate', S.status === 'key');
   if (S.status === 'key') {
     if ($('#key')) return; if (dlg.open) closeDlg();
-const made = setupCode(), box = (id, t, ac) => `<label class="w">${t}<input id="${id}" type="password" autocomplete="${ac}" required ${made ? 'minlength="10" maxlength="72"' : ''}></label>`;
-    main.innerHTML = `<section class="card lockc"><svg class="logo" viewBox="0 0 786 106" role="img" aria-label="ASCEND"><use href="#logo" width="786" height="106"/></svg><h1>${made ? 'Crea la clave del grupo' : 'Entra al reto'}</h1><p>${made ? 'Es la clave que usarán los cuatro para entrar. Elige una frase larga que puedan recordar y guárdala: solo se crea una vez.' : 'Escribe la clave del grupo. Este dispositivo la recuerda y no la vuelve a pedir.'}</p><form id="key" class="form"><input type="text" name="username" autocomplete="username" value="ascend" hidden>${box('k-key', made ? 'Clave nueva, mínimo 10 caracteres' : 'Clave del grupo', made ? 'new-password' : 'current-password')}${made ? box('k-key2', 'Escríbela otra vez', 'new-password') : ''}<p id="ferr" class="err w" role="alert"></p><button class="btn w">${made ? 'Crear y entrar' : 'Entrar'}</button></form>${made ? '' : '<p class="s">¿No la tienes? Pídela en el grupo.</p>'}</section>`; return;
+const made = setupCode(), box = (id, t, ac) => `<label class="w">${t}<input id="${id}" type="password" autocomplete="${ac}" required ${made ? 'minlength="12" maxlength="72"' : ''}></label>`;
+    main.innerHTML = `<section class="card lockc"><svg class="logo" viewBox="0 0 786 106" role="img" aria-label="ASCEND"><use href="#logo" width="786" height="106"/></svg><h1>${made ? 'Crea la clave del grupo' : 'Entra al reto'}</h1><p>${made ? 'Es la clave que usarán los cuatro para entrar. Elige una frase larga que puedan recordar y guárdala: solo se crea una vez.' : 'Escribe la clave del grupo. Este dispositivo la recuerda y no la vuelve a pedir.'}</p><form id="key" class="form"><input type="text" name="username" autocomplete="username" value="ascend" hidden>${box('k-key', made ? 'Clave nueva, mínimo 12 caracteres' : 'Clave del grupo', made ? 'new-password' : 'current-password')}${made ? box('k-key2', 'Escríbela otra vez', 'new-password') : ''}<p id="ferr" class="err w" role="alert"></p><button class="btn w">${made ? 'Crear y entrar' : 'Entrar'}</button></form>${made ? '' : '<p class="s">¿No la tienes? Pídela en el grupo.</p>'}</section>`; return;
   }
   if (S.status === 'loading' && LIVE.url && !S.me) { main.innerHTML = '<h1>ASCEND Challenge</h1><p class="s" style="margin-top:10px">Abriendo los datos del reto…</p>'; return; }
   if (!S.me || !person(S.me)) { S.me = null; if (!dlg.open) openDlg('who'); return; }

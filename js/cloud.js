@@ -62,6 +62,13 @@
       mode: 'cloud',
       async unlock(k) { await token('password', { email: cfg.user, password: k }); onState('loading'); since = ''; ready = false; await pull(); },
       lock,
+      /* Cambia la clave del grupo y cierra la sesión en los demás dispositivos */
+      async rekey(key) {
+        const t = await auth(), H = { apikey: cfg.key, Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' };
+        const r = await fetch(`${cfg.url}/auth/v1/user`, { method: 'PUT', headers: H, body: JSON.stringify({ password: key }) }).catch(() => { throw net(); });
+        if (!r.ok) { const e = (await r.json().catch(() => ({}))).error_code; throw fail(e === 'same_password' ? 'Esa es la clave actual. Elige otra.' : e === 'weak_password' ? 'Esa clave es muy fácil. Prueba una más larga.' : /reauth/.test(e) || r.status === 401 ? 'Sal en este dispositivo, vuelve a entrar e intenta de nuevo.' : 'No se pudo cambiar la clave. Intenta de nuevo.'); }
+        await fetch(`${cfg.url}/auth/v1/logout?scope=others`, { method: 'POST', headers: H }).catch(() => { });
+      },
       /* Solo la primera vez: crea la clave del grupo con el código de un solo uso del enlace */
       async create(code, key) {
         const r = await fetch(`${cfg.url}/functions/v1/crear-clave`, { method: 'POST', headers: { apikey: cfg.key, 'Content-Type': 'application/json' }, body: JSON.stringify({ code, key }) }).catch(() => { throw net(); });
