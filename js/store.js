@@ -3,7 +3,7 @@
    - local: localStorage de este navegador. No sincroniza con nadie.
    Para pasar a otra base (por ejemplo Supabase) basta con escribir otro adaptador con set, del, upload, fileUrl y save. */
 (function (root) {
-  const COLLS = ['participants', 'measurements', 'activities', 'approvals', 'votes', 'config', 'log'];
+  const COLLS = ['participants', 'measurements', 'activities', 'approvals', 'votes', 'config', 'log', 'progress'];
   const KEY = 'ascend-challenge:v1';
   const timeout = (p, ms) => Promise.race([p, new Promise(r => setTimeout(() => r(null), ms))]);
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
@@ -23,7 +23,7 @@
         if (!/^image\//.test(blob.type) || blob.size > 400000) return null;
         return new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(blob); });
       },
-      async save(name, text) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); },
+      async save(name, text) { const a = document.createElement('a'); a.href = URL.createObjectURL(text instanceof Blob ? text : new Blob([text], { type: 'application/json' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); },
     };
   }
   async function shared(db, emit, onState) {
@@ -40,7 +40,7 @@
       set: (c, id, v) => db.collection(c).doc(id).set(v).catch(say),
       del: (c, id) => db.collection(c).doc(id).delete().catch(say),
       async upload(blob) { if (!assets) return null; return (await assets.upload(blob)).id; },
-      async save(name, text) { const dl = await timeout(root.claude.use('downloads').catch(() => null), 8000); if (!dl) throw new Error('Este navegador no permite descargar desde aquí.'); await dl.save({ filename: name, data: text }); },
+      async save(name, text) { const dl = await timeout(root.claude.use('downloads').catch(() => null), 8000); if (!dl) throw new Error('Este navegador no permite descargar desde aquí.'); await dl.save({ filename: name, data: text }).catch(e => { if (e.code === 'declined') return; throw new Error('No se pudo guardar el archivo aquí. Prueba desde el navegador de una computadora.'); }); },
     };
   }
   async function open(emit, onState) {
