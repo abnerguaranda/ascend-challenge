@@ -25,3 +25,7 @@ Publicada como artefacto de Claude usa una base de datos compartida, y ahí se g
 
 Aquí va solo el código. No subas mediciones, fotos, PDF ni exportaciones: `.gitignore` bloquea los formatos usuales.
 Elegir quién eres en la app no lleva contraseña. El acceso lo controla con quién se comparte el enlace.
+
+## Fuentes de medición
+
+Puntúan el % de grasa y la masa libre de grasa (bioimpedancia), la cintura (cinta, ISAK) y el pliegue abdominal (plicómetro, ISAK). Lo demás del informe es referencial. Cada medición guarda su fuente en `src`. El lector de informes nunca toma cintura ni pliegue de un informe de bioimpedancia.
