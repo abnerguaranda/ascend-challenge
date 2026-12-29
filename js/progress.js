@@ -1,7 +1,7 @@
 /* Fotos de progreso: dibuja la secuencia en un canvas y la exporta como video o como imagen. Todo ocurre en este dispositivo. */
 (function (root) {
   const W = 720, H = 960, HOLD = 1500, FADE = 600;
-  const load = u => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = u; });
+  const load = u => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); if (/^https?:/.test(u)) { i.crossOrigin = 'anonymous'; u += '&cors=1'; } i.src = u; });
   /* Recorte centrado, para que todas las fotos ocupen el mismo cuadro */
   const cover = (g, i, x, y, w, h) => { const k = Math.max(w / i.width, h / i.height), a = w / k, b = h / k; g.drawImage(i, (i.width - a) / 2, (i.height - b) / 2, a, b, x, y, w, h); };
   const text = (g, t, x, y, size, weight = 600, color = '#fff', align = 'left') => { g.font = `${weight} ${size}px Poppins, sans-serif`; g.fillStyle = color; g.textAlign = align; g.fillText(t, x, y); };

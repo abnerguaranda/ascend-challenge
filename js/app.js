@@ -84,7 +84,7 @@ function paceOf(pid, k) {
 const PACE = { done: ['Objetivo cumplido', 'ok', 'check'], ok: ['En ritmo', 'ok', 'up'], behind: ['Atrasado', 'warn', 'clock'], away: ['Se aleja del objetivo', 'badc', 'alert'], start: ['Punto de partida', 'mut', 'flag'], none: ['Sin objetivo', 'mut', 'flag'] };
 
 /* ---------- piezas ---------- */
-const P = { home: 'M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z', body: 'M12 7a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM5 10c4 1.500 10 1.500 14 0M9.500 11v11M14.500 11v11M9.500 16h5', flag: 'M5 22V3h12l-2 4.500L17 12H5', group: 'M8 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM2 20c0-3.500 2.500-6 6-6s6 2.500 6 6M16 4.500a3.500 3.500 0 0 1 0 6.500M17 14.500c3 .5 5 2.500 5 5.500', sim: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 4.500v5M9 14.500v5', plus: 'M12 5v14M5 12h14', x: 'M6 6l12 12M18 6L6 18', check: 'M4 12.500l5.500 5.500L20 7', up: 'M4 17l6-6 4 4 6-8M15 7h5v5', clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3.500 2', alert: 'M12 3l10 18H2zM12 10v5M12 18v.01', cup: 'M7 4h10v6a5 5 0 0 1-10 0zM7 6H3c0 4 2 5 4 5M17 6h4c0 4-2 5-4 5M12 15v4M8 21h8', run: 'M14 5a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3zM6 10l4-3 4 1-3 6 4 3v5M11 14l-2 4H5M14 8l2 3h4', wave: 'M2 9c3-3 5-3 7 0s4 3 6 0 4-3 7 0M2 16c3-3 5-3 7 0s4 3 6 0 4-3 7 0', gym: 'M2 12h20M6 7v10M18 7v10M3 9.500v5M21 9.500v5', bike: 'M6 20a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM18 20a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM6 16l4-8h5l3 8M9 11h7M14 5h3', ball: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 8l4 3-1.500 4.500h-5L8 11zM12 3v5M16 11l5-1M14.500 15.500L17 20M9.500 15.500L7 20M8 11l-5-1', racket: 'M14 15a6.500 6.500 0 1 0-5-5c.5 3 2 4.500 5 5zM9.500 14.500L3 21M11 6l7 7M9 9l6 6M14 4l5 5', belt: 'M2 8h20v4H2zM10 12l-4 9M14 12l4 9M10 8h4v5h-4z', mount: 'M2 20L9 7l4 7 3-4 6 10z', star: 'M12 3l2.800 5.800 6.200.900-4.500 4.400 1.100 6.300-5.600-3-5.600 3 1.100-6.300L3 9.700l6.200-.900z', user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.500-6 8-6s8 2 8 6', file: 'M12 16V4M7 9l5-5 5 5M4 16v4h16v-4', ruler: 'M3 16L16 3l5 5L8 21zM8 11l2.500 2.500M12 7l2.500 2.500', bell: 'M18 9a6 6 0 0 0-12 0c0 6-2.500 7.500-2.500 7.500h17S18 15 18 9M10 20a2.300 2.300 0 0 0 4 0', cam: 'M4 7.500h3.500L9 5h6l1.500 2.500H20a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.500a1 1 0 0 1 1-1zM12 16.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7z', plane: 'M10.500 13.500L3 11l1.500-1.500 7.500.500 4.500-4.500c1-1 3-1.500 3.500-1s0 2.500-1 3.500L14.500 12.500l.500 7.500L13.500 21.500z', shield: 'M12 3l7.500 3v5.500c0 4.500-3 7.800-7.500 9.500-4.500-1.700-7.500-5-7.500-9.500V6zM8.500 12l2.500 2.500 4.500-5', next: 'M9 5l7 7-7 7', doc: 'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6' };
+const P = { phone: 'M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM12 7v6M9 10h6M11 18.500h2', home: 'M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z', body: 'M12 7a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM5 10c4 1.500 10 1.500 14 0M9.500 11v11M14.500 11v11M9.500 16h5', flag: 'M5 22V3h12l-2 4.500L17 12H5', group: 'M8 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM2 20c0-3.500 2.500-6 6-6s6 2.500 6 6M16 4.500a3.500 3.500 0 0 1 0 6.500M17 14.500c3 .5 5 2.500 5 5.500', sim: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 4.500v5M9 14.500v5', plus: 'M12 5v14M5 12h14', x: 'M6 6l12 12M18 6L6 18', check: 'M4 12.500l5.500 5.500L20 7', up: 'M4 17l6-6 4 4 6-8M15 7h5v5', clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3.500 2', alert: 'M12 3l10 18H2zM12 10v5M12 18v.01', cup: 'M7 4h10v6a5 5 0 0 1-10 0zM7 6H3c0 4 2 5 4 5M17 6h4c0 4-2 5-4 5M12 15v4M8 21h8', run: 'M14 5a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3zM6 10l4-3 4 1-3 6 4 3v5M11 14l-2 4H5M14 8l2 3h4', wave: 'M2 9c3-3 5-3 7 0s4 3 6 0 4-3 7 0M2 16c3-3 5-3 7 0s4 3 6 0 4-3 7 0', gym: 'M2 12h20M6 7v10M18 7v10M3 9.500v5M21 9.500v5', bike: 'M6 20a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM18 20a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM6 16l4-8h5l3 8M9 11h7M14 5h3', ball: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 8l4 3-1.500 4.500h-5L8 11zM12 3v5M16 11l5-1M14.500 15.500L17 20M9.500 15.500L7 20M8 11l-5-1', racket: 'M14 15a6.500 6.500 0 1 0-5-5c.5 3 2 4.500 5 5zM9.500 14.500L3 21M11 6l7 7M9 9l6 6M14 4l5 5', belt: 'M2 8h20v4H2zM10 12l-4 9M14 12l4 9M10 8h4v5h-4z', mount: 'M2 20L9 7l4 7 3-4 6 10z', star: 'M12 3l2.800 5.800 6.200.900-4.500 4.400 1.100 6.300-5.600-3-5.600 3 1.100-6.300L3 9.700l6.200-.900z', user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.500-6 8-6s8 2 8 6', file: 'M12 16V4M7 9l5-5 5 5M4 16v4h16v-4', ruler: 'M3 16L16 3l5 5L8 21zM8 11l2.500 2.500M12 7l2.500 2.500', bell: 'M18 9a6 6 0 0 0-12 0c0 6-2.500 7.500-2.500 7.500h17S18 15 18 9M10 20a2.300 2.300 0 0 0 4 0', cam: 'M4 7.500h3.500L9 5h6l1.500 2.500H20a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.500a1 1 0 0 1 1-1zM12 16.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7z', plane: 'M10.500 13.500L3 11l1.500-1.500 7.500.500 4.500-4.500c1-1 3-1.500 3.500-1s0 2.500-1 3.500L14.500 12.500l.500 7.500L13.500 21.500z', shield: 'M12 3l7.500 3v5.500c0 4.500-3 7.800-7.500 9.500-4.500-1.700-7.500-5-7.500-9.500V6zM8.500 12l2.500 2.500 4.500-5', next: 'M9 5l7 7-7 7', doc: 'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6' };
 /* Cada módulo tiene su color: guía el menú, los encabezados y las gráficas de esa pantalla */
 const MOD = { inicio: '#2ef2c8', cuerpo: '#ff7ab2', retos: '#ff9a4d', grupo: '#5cc4ff', simular: '#a996ff', reglas: '#2ef2c8' };
 const ic = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[n]}"/></svg>`;
@@ -234,6 +234,25 @@ const curAng = () => { const l = shots(S.prof || S.me), n = k => l.filter(x => x
 async function filmStart() { film.stop?.(); film.stop = null; const c = $('#film'); if (!c) return; const id = S.prof || S.me, r = await reelOf(id, curAng()); if (r.length > 1 && c.isConnected) film.stop = Progress.play(c, r, person(id).name); }
 
 /* ---------- pantallas ---------- */
+/* ---------- instalar en el teléfono ---------- */
+const LIVE = window.ASCEND || {}, standalone = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+const scr = body => `<svg viewBox="0 0 150 112" class="scr" aria-hidden="true"><path d="M14 0v94a18 18 0 0 0 18 18h86a18 18 0 0 0 18-18V0" class="f"/>${body}</svg>`;
+const shareIc = (x, y) => `<g transform="translate(${x} ${y})" class="l"><path d="M0-8V4M-4-4l4-4 4 4M-4-1h-3v10H7V-1H4"/></g>`;
+const row = (y, t, on) => `<rect x="24" y="${y}" width="102" height="22" rx="7" class="${on ? 'on' : 'r'}"/><text x="32" y="${y + 14.5}" class="${on ? 'ton' : 't'}">${t}</text>`;
+const HOWTO = {
+  ios: [
+    ['Abre el enlace en Safari', 'Si te llegó por WhatsApp y se abrió en otra parte, cópialo y pégalo en Safari.', () => scr('<rect x="24" y="72" width="102" height="24" rx="12" class="on"/><text x="75" y="87.500" text-anchor="middle" class="ton">ascend-challenge</text><rect x="24" y="12" width="66" height="8" rx="4" class="r"/><rect x="24" y="28" width="102" height="30" rx="8" class="r"/>')],
+    ['Toca Compartir', 'Es el cuadrado con una flecha hacia arriba. Si no lo ves, toca primero los tres puntos (•••) de abajo a la derecha.', () => scr(`<rect x="24" y="14" width="102" height="36" rx="8" class="r"/><rect x="24" y="68" width="70" height="26" rx="13" class="r"/><circle cx="113" cy="81" r="15" class="on"/>${shareIc(113, 80)}`)],
+    ['Elige «Agregar a Inicio»', 'Baja por la lista hasta encontrarlo. En algunos iPhone dice «Añadir a pantalla de inicio».', () => scr(`${row(10, 'Copiar')}${row(38, 'Agregar a Inicio', 1)}<path d="M112 44h10v10h-10zM117 46.500v5M114.500 49h5" class="l"/>${row(66, 'Agregar a favoritos')}`)],
+    ['Toca «Agregar»', 'Si aparece «Abrir como app web», déjalo activado. Así se abre a pantalla completa.', () => scr('<rect x="86" y="8" width="42" height="20" rx="10" class="on"/><text x="107" y="21.500" text-anchor="middle" class="ton">Agregar</text><rect x="24" y="38" width="30" height="30" rx="8" class="ap"/><use href="#mark" x="29" y="44" width="20" height="18" class="mk"/><text x="62" y="57" class="t">ASCEND</text><text x="24" y="91" class="t sm">Abrir como app web</text><rect x="104" y="80" width="24" height="15" rx="7.500" class="on"/><circle cx="120" cy="87.500" r="5.500" class="w"/>')],
+    ['Ábrela desde el botón', 'Busca el icono de ASCEND en tu pantalla de inicio. La primera vez escribe la clave del grupo y elige tu nombre. Después entra directo.', () => scr('<rect x="28" y="16" width="26" height="26" rx="7" class="r"/><rect x="96" y="16" width="26" height="26" rx="7" class="r"/><rect x="28" y="60" width="26" height="26" rx="7" class="r"/><rect x="96" y="60" width="26" height="26" rx="7" class="r"/><rect x="56" y="30" width="38" height="38" rx="10" class="ap"/><use href="#mark" x="62" y="38" width="26" height="22" class="mk"/><text x="75" y="82" text-anchor="middle" class="t">ASCEND</text>')],
+  ],
+  android: [['Abre el enlace en Chrome', 'Es el mismo enlace del grupo.'], ['Toca los tres puntos (⋮)', 'Están arriba a la derecha.'], ['Elige «Agregar a la pantalla principal»', 'También puede decir «Instalar app».'], ['Confirma y ábrela desde el icono', 'La primera vez escribe la clave del grupo y elige tu nombre.']],
+};
+const installSteps = k => `<ol class="inst ${k}">${HOWTO[k].map(([t, s, i], n) => `<li>${i ? i() : ''}<div><b><i class="n num">${n + 1}</i>${t}</b><p class="s">${s}</p></div></li>`).join('')}</ol>`;
+const installBox = () => { const k = S.phone || 'ios'; return `${tabs(k, 'phone', [['ios', 'iPhone'], ['android', 'Android']])}${LIVE.live ? (store?.mode === 'cloud' ? '' : `<p class="note" style="margin-top:14px">La app se instala desde su enlace en GitHub: <a href="${h(LIVE.app)}" target="_blank" rel="noopener">${h(LIVE.app.replace('https://', ''))}</a></p>`) : '<p class="note" style="margin-top:14px">Estos pasos sirven con el enlace de GitHub. Aparecerá aquí cuando la app esté publicada.</p>'}${installSteps(k)}`; };
+const installFold = () => standalone() ? '' : fold('inst', 'phone', 'Ponla como app en tu teléfono', 'Cinco pasos para tener su botón en la pantalla de inicio', installBox());
+
 const VIEWS = {
   inicio() {
     const p = person(S.me), c = cfg(), all = standings(), r = all.find(x => x.p.id === S.me), t = todo(S.me), sc = r.b.sc, T = r.t, why = [...(sc?.total ? [`${pts(sc.total)} por tus medidas`] : []), ...reasons(T)], total = Rules.r2((sc?.total || 0) + T.sum);
@@ -246,6 +265,7 @@ const VIEWS = {
       <div class="row">${T.wait ? btn('Ver qué falta confirmar', 'reg') : btn('Proponer un reto', 'dlg:activity')}${btn('Subir medición', 'dlg:measure', 'soft')}</div></div>
       <div class="cutoff"><h2>Fecha de corte</h2><p class="big">${fullDate(c.finalDate)}</p><p class="s">Ese día es la última medición y se cierran los puntos.</p>${count(c.finalDate)}</div></section>
     ${fold('how', 'shield', 'Cómo funciona el reto', 'Medidas, deportes, quién revisa y quién gana', howSteps())}
+    ${installFold()}
     ${prize(c)}
     <section class="card"><div class="head"><h2>Puntos de los cuatro</h2><button class="link" data-act="go:grupo">Ver el ranking</button></div>${board(all)}</section>
     ${tile('retos', 'Puntos por deportes', `${T.sum} <small>de 25</small>`, T.wait ? `${pts(T.wait)} por confirmar.` : 'Carreras, torneos, montaña y apnea.', 'Ver mis retos', 'run', ticks(25, T.ok, T.wait))}
@@ -312,8 +332,8 @@ const VIEWS = {
     <section class="card c5"><h2 style="margin-bottom:12px">Fechas y premio</h2><table>${[['Deporte cuenta desde', fullDate(c.sportStart)], ['Medición inicial', `${day(c.initFrom)} al ${day(c.initTo)}`], ['Medición final', `${day(c.finalFrom)} o ${day(c.finalDate)}`], ['Viaje', `${day(c.tripFrom)} al ${day(c.tripTo)}`], ['Premio', `Vuelo del ganador, cerca de $${fmt(c.flight)}, dividido entre los otros tres`], ['Vuelo', 'Valor exacto por confirmar']].map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</table>
       <p class="note" style="margin-top:14px">Por definir: el día exacto de la final, quién evalúa, si una lesión permite aplazar la final y hasta cuándo valen las actividades extra de un desempate.</p></section>
     <section class="card c7"><h2 style="margin-bottom:10px">Cómo se calcula</h2><table><tr><th>Indicador</th><th>Puntos, máximo 15 cada uno</th></tr>${(q => [['Reducción de grasa', '2,5 por cada punto porcentual'], ['Rango final de grasa', 'Hasta 12 %: 15. Hasta 15 %: 12. Hasta 18 %: 8. Más de 18 %: 4'], ['Masa libre de grasa', '15 si se conserva. Resta 4 por kg perdido después de 0,5 kg'], ['Cintura', '3 por cada cm reducido'], ['Pliegue', `${fmt(q.foldPerMm)} por cada mm reducido`]])(params()).map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table><p class="s" style="margin-top:12px">Son reglas del juego, no metas de salud. Ante una lesión, enfermedad o dato dudoso, la medición se detiene hasta aclararlo.</p></section>
-    <section class="card c5"><h2 style="margin-bottom:12px">Tu perfil y los datos</h2><div class="row">${btn('Cómo funciona', 'dlg:how', 'sm line')}${btn('Foto y objetivos', 'dlg:goals', 'sm line')}${btn('Cambiar de persona', 'dlg:who', 'sm line')}${btn('Exportar todo', 'export', 'sm line')}<label class="btn sm line" style="position:relative;cursor:pointer">Importar<input type="file" accept=".json,application/json" data-import style="position:absolute;inset:0;opacity:0;width:100%;cursor:pointer"></label></div>
-      <p class="s" style="margin-top:14px">${store?.mode === 'shared' ? 'Los datos se guardan en la base compartida de esta app. Entran las personas a quienes la compartas.' : 'Estás en modo local: los datos quedan solo en este navegador y no se sincronizan. Usa exportar e importar.'} La elección de persona no lleva contraseña.</p></section>
+    <section class="card c5"><h2 style="margin-bottom:12px">Tu perfil y los datos</h2><div class="row">${btn('Cómo funciona', 'dlg:how', 'sm line')}${btn('Ponla como app', 'dlg:install', 'sm line')}${btn('Foto y objetivos', 'dlg:goals', 'sm line')}${btn('Cambiar de persona', 'dlg:who', 'sm line')}${btn('Exportar todo', 'export', 'sm line')}<label class="btn sm line" style="position:relative;cursor:pointer">Importar<input type="file" accept=".json,application/json" data-import style="position:absolute;inset:0;opacity:0;width:100%;cursor:pointer"></label></div>
+      <p class="s" style="margin-top:14px">${store?.mode === 'cloud' ? 'Los datos, fotos y PDF se guardan en la base compartida del grupo. Entra quien tenga la clave.' : store?.mode === 'shared' ? 'Los datos se guardan en la base compartida de esta app. Entran las personas a quienes la compartas.' : 'Estás en modo local: los datos quedan solo en este navegador y no se sincronizan. Usa exportar e importar.'} La elección de persona no lleva contraseña.</p>${store?.mode === 'cloud' ? `<div class="row" style="margin-top:12px">${btn('Salir en este dispositivo', 'lock', 'sm line')}</div>` : ''}</section>
     ${fold('log', 'clock', 'Últimos cambios', 'Lo que ha hecho el grupo', log.length ? logList(log) : empty('Sin cambios todavía.'))}` };
   },
 };
@@ -422,6 +442,7 @@ const srcField = (q, m) => field('m-src-' + q, 'Fuente: equipo usado', m.src?.[q
 const DLG = {
   who: () => ({ t: '¿Quién eres?', b: `<div class="people">${people().map(p => `<button data-act="me:${p.id}">${av(p)}${h(p.name)}</button>`).join('')}</div><p class="s">Este dispositivo recordará tu elección. Puedes cambiarla en Reglas y ajustes.</p>` }),
   how: () => ({ t: 'Cómo funciona el reto', wide: 1, b: `${howSteps()}<div class="row">${btn('Entendido', 'close')}</div>` }),
+  install: () => ({ t: 'Ponla como app en tu teléfono', wide: 1, b: installBox() }),
   notes() { const t = todo(S.me), l = [...raw.log].filter(x => x.by !== S.me).sort((a, b) => b.at - a.at).slice(0, 8); return { t: 'Notificaciones', b: `<h3>Pendientes tuyos</h3>${t.length ? todoList(t) : empty('Estás al día. No tienes nada pendiente.')}<h3>Lo último del grupo</h3>${l.length ? logList(l) : empty('Aquí verás lo que hagan los demás.')}` }; },
   photo(id) { const l = eventOf(id), a = l.find(x => x.id === id); if (!a) return null; const ph = photosOf(l), v = l.filter(x => x.st.k === 'verificar' && x.pid !== S.me); return { t: h(a.name), wide: 1, b: `${ph.map(f => f.pdf ? `<a class="btn soft" href="${h(f.u)}" target="_blank" rel="noopener">Abrir el PDF de ${h(person(f.a.pid).name)}</a>` : `<img class="full" src="${h(f.u)}" alt="Evidencia de ${h(a.name)}">`).join('') || '<p class="mut">No hay foto cargada.</p>'}${l.map(x => linkOf(x.result?.link, 'Ver el enlace de ' + h(person(x.pid).name))).join('')}
     <dl class="facts"><div><dt>Fecha</dt><dd>${a.date ? fullDate(a.date) : 'Por completar'}</dd></div><div><dt>Participaron</dt><dd>${l.map(x => h(person(x.pid).name)).join(', ')}</dd></div><div><dt>Puntos</dt><dd>${a.base}${l.length > 1 ? ' cada uno' : ''}</dd></div></dl>${v.length ? `<div class="row">${v.map(x => btn(`Confirmar a ${h(person(x.pid).name)}`, 'verify:' + x.id, 'sm')).join('')}</div>` : ''}` }; },
@@ -498,10 +519,14 @@ function actInfo() {
 }
 
 /* ---------- guardar ---------- */
+/* Referencias a archivos dentro de los registros: photo, file y files[].id */
+const fileRefs = (v, out = new Set()) => { const go = (x, k, up) => { if (typeof x === 'string') { if (k === 'photo' || k === 'file' || (k === 'id' && up === 'files')) x && out.add(x); } else if (Array.isArray(x)) x.forEach(y => go(y, k, up)); else if (x && typeof x === 'object') Object.entries(x).forEach(([q, y]) => go(y, q, k)); }; go(v); return [...out]; };
+const swapRefs = (v, map) => { const refs = new Set(Object.keys(map)), go = (x, k, up) => typeof x === 'string' ? (refs.has(x) && (k === 'photo' || k === 'file' || (k === 'id' && up === 'files')) ? map[x] : x) : Array.isArray(x) ? x.map(y => go(y, k, up)) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([q, y]) => [q, go(y, q, k)])) : x; return go(v); };
+const dataUrl = b => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(b); });
 const toast = t => { const e = $('#toast'); e.textContent = t; clearTimeout(toast.t); toast.t = setTimeout(() => e.textContent = '', 3800); };
 const put = (c, id, v) => { const { id: _, ...o } = v; return store.set(c, id, JSON.parse(JSON.stringify(o))); };
 const log = text => put('log', Store.uid(), { at: Date.now(), by: S.me, text: `${person(S.me).name} ${text}` }).catch(() => { });
-async function busy(el, fn) { if (!store) return toast('Los datos aún se están abriendo.'); if (S.status !== 'ready') return toast('Espera a que carguen los datos para guardar.'); if (el) el.disabled = true; try { await fn(); } catch (e) { const f = dlg.open && $('#ferr'); if (f) f.textContent = e.message; else toast(e.message); } finally { if (el) el.disabled = false; } }
+async function busy(el, fn) { if (!store) return toast('Los datos aún se están abriendo.'); if (S.status !== 'ready' && el?.form?.id !== 'key') return toast(S.status === 'offline' ? 'Sin conexión. Intenta cuando vuelva el internet.' : 'Espera a que carguen los datos para guardar.'); if (el) el.disabled = true; try { await fn(); } catch (e) { const f = (dlg.open || S.status === 'key') && $('#ferr'); if (f) f.textContent = e.message; else toast(e.message); } finally { if (el) el.disabled = false; } }
 async function shrink(file, max, square) {
   const img = await createImageBitmap(file).catch(() => { throw new Error('No se pudo abrir esa imagen. Prueba con JPG o PNG.'); }), c = document.createElement('canvas');
   if (square) { const s = Math.min(img.width, img.height); c.width = c.height = Math.min(max, s); c.getContext('2d').drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, c.width, c.height); }
@@ -521,6 +546,7 @@ async function importFile(file) {
   } catch (e) { say(`<p class="err">${h(e.message || 'No se pudo leer el archivo.')} Puedes escribir los datos a mano.</p>`); }
 }
 const SUBMIT = {
+  async key(f) { await store.unlock($('#k-key').value.trim()); },
   async fp() {
     const f = [...document.querySelectorAll('[data-shot]')].filter(e => e.files[0]), date = $('#p-date').value; if (!f.length) throw new Error('Elige al menos una foto.'); if (date > today()) throw new Error('La fecha no puede ser futura.');
     let n = 0; for (const e of f) { const file = await store.upload(await shrink(e.files[0], store.mode === 'local' ? 700 : 1400)); if (!file) throw new Error('Tu acceso no permite subir fotos. Pide que te inviten como editor.'); await put('progress', Store.uid(), { pid: S.me, date, angle: e.dataset.shot, file, seq: Date.now() + n++ }); }
@@ -584,7 +610,14 @@ const ACT = {
   withdraw: (_, __, el) => { if (armed(el, 'Toca otra vez para confirmar')) busy(el, async () => { const w = !person(S.me).withdrawn; await put('participants', S.me, { ...doc(S.me), withdrawn: w }); log(w ? 'se retiró del reto' : 'volvió al reto'); closeDlg(); }); },
   simReset() { mem.set('sim:' + S.me, ''); sim = null; S.wz = null; simDraw(); }, simClear(k) { sim.a[k] = sim.b[k] = null; simDraw(); $('#s-a-' + k).focus(); }, simDel(i) { sim.ev.splice(i, 1); if (S.wz?.done) S.wz = null; simDraw(); },
   claude: (_, __, el) => busy(el, async () => { el.textContent = 'Leyendo…'; try { const d = await reader(importFile.img); fill(importFile.slot, d); el.textContent = Object.keys(d).length ? 'Listo, revisa los datos' : 'No encontró datos'; } catch { el.textContent = 'No se pudo leer'; } }),
-  export: (_, __, el) => busy(el, () => store.save(`ascend-${today()}.json`, JSON.stringify({ app: 'ascend-challenge', version: 1, data: raw }, null, 1))),
+  phone(k) { S.phone = k; dlg.open ? openDlg('install') : render(); },
+  lock: (_, __, el) => { if (armed(el, 'Toca otra vez para salir')) store.lock(); },
+  /* La copia lleva también las fotos y PDF, para poder pasarla a otra base */
+  export: (_, __, el) => busy(el, async () => {
+    const files = {}, lost = [], t = el.textContent; el.textContent = 'Preparando la copia…';
+    try { for (const id of fileRefs(raw)) { const b = await fetch(Store.fileUrl(id)).then(r => r.ok ? r.blob() : null).catch(() => null); if (b) files[id] = await dataUrl(b); else lost.push(id); } await store.save(`ascend-${today()}.json`, JSON.stringify({ app: 'ascend-challenge', version: 2, data: raw, files })); } finally { el.textContent = t; }
+    toast(lost.length ? `Copia lista, pero faltaron ${lost.length} archivos que no se pudieron leer.` : `Copia lista, con ${Object.keys(files).length} archivos.`);
+  }),
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b) return; e.preventDefault(); const [a, x, y] = b.dataset.act.split(':'); y === undefined ? ACT[a](x, undefined, b) : ACT[a](x, y, b); });
 document.addEventListener('toggle', e => { const k = e.target.dataset?.k; if (k) (S.open ||= new Set())[e.target.open ? 'add' : 'delete'](k); }, true);
@@ -603,7 +636,14 @@ document.addEventListener('change', e => {
   if ('share' in t.dataset) busy(t, () => put('participants', S.me, { ...doc(S.me), shareProgress: t.checked }));
   if (t.dataset.shot && t.files[0]) { const i = new Image(); i.src = URL.createObjectURL(t.files[0]); i.alt = ''; t.parentElement.querySelector('.pvw').replaceChildren(i); }
   if (t.id === 'r-file') $('#r-prev').replaceChildren(...[...t.files].map(f => { if (!f.type.startsWith('image/')) { const x = document.createElement('span'); x.className = 'tag'; x.textContent = f.name; return x; } const x = new Image(); x.src = URL.createObjectURL(f); x.alt = ''; return x; }));
-  if ('import' in t.dataset && t.files[0]) busy(t, async () => { let j; try { j = JSON.parse(await t.files[0].text()); } catch { } t.value = ''; if (j?.app !== 'ascend-challenge') throw new Error('Ese archivo no es una exportación de esta app.'); let n = 0; for (const c of Store.COLLS) for (const x of j.data[c] || []) if (/^[\w.-]{1,80}$/.test(x.id) && !raw[c].some(o => o.id === x.id)) { await put(c, x.id, x); n++; } toast(`${n} registros agregados. Lo que ya existía no cambió.`); });
+  if ('import' in t.dataset && t.files[0]) busy(t, async () => { let j; try { j = JSON.parse(await t.files[0].text()); } catch { } t.value = ''; if (j?.app !== 'ascend-challenge') throw new Error('Ese archivo no es una exportación de esta app.'); let n = 0, k = 0, bad = 0; const map = {}, l = t.parentElement.firstChild, l0 = l.textContent;
+    try {
+      for (const c of Store.COLLS) for (const x of j.data[c] || []) if (/^[\w.-]{1,80}$/.test(x.id) && !raw[c].some(o => o.id === x.id)) {
+        for (const id of fileRefs(x)) if (!(id in map) && typeof j.files?.[id] === 'string' && /^data:(image\/(jpeg|png|webp)|application\/pdf);base64,/.test(j.files[id])) { l.textContent = `Subiendo archivo ${k + 1}…`; const u = await store.upload(await (await fetch(j.files[id])).blob()); if (u) { map[id] = u; k++; } }
+        const lost = fileRefs(x).filter(id => !(id in map) && !id.startsWith('data:')); bad += lost.length; await put(c, x.id, swapRefs(x, map)); n++;
+      }
+    } finally { l.textContent = l0; }
+    toast(`${n} registros y ${k} archivos agregados. Lo que ya existía no cambió.${bad ? ` Faltaron ${bad} archivos.` : ''}`); });
 });
 
 /* ---------- pintar ---------- */
@@ -619,8 +659,14 @@ function render() {
   document.documentElement.style.setProperty('--m', MOD[S.view]);
   main.classList.toggle('in', shown !== S.view + S.me); shown = S.view + S.me;
   $('#nav').innerHTML = NAV.map(([k, t, i]) => `<button ${k === 'perfil' ? 'class="deskonly"' : ''} data-act="go:${k}" ${S.view === k ? 'aria-current="page"' : ''}>${ic(i)}<span>${t}</span></button>`).join('');
+  document.body.classList.toggle('gate', S.status === 'key');
+  if (S.status === 'key') {
+    if ($('#key')) return; if (dlg.open) closeDlg();
+    main.innerHTML = `<section class="card lockc"><svg class="logo" viewBox="0 0 786 106" role="img" aria-label="ASCEND"><use href="#logo" width="786" height="106"/></svg><h1>Entra al reto</h1><p>Escribe la clave del grupo. Este dispositivo la recuerda y no la vuelve a pedir.</p><form id="key" class="form"><input type="text" name="username" autocomplete="username" value="ascend" hidden><label class="w">Clave del grupo<input id="k-key" type="password" autocomplete="current-password" required></label><p id="ferr" class="err w" role="alert"></p><button class="btn w">Entrar</button></form><p class="s">¿No la tienes? Pídela en el grupo.</p></section>`; return;
+  }
+  if (S.status === 'loading' && LIVE.url && !S.me) { main.innerHTML = '<h1>ASCEND Challenge</h1><p class="s" style="margin-top:10px">Abriendo los datos del reto…</p>'; return; }
   if (!S.me || !person(S.me)) { S.me = null; if (!dlg.open) openDlg('who'); return; }
-  const N = todo(S.me).length, v = VIEWS[S.view](), warn = { loading: 'Cargando los datos…', slow: 'Los datos tardan en llegar. Lo que ves puede estar desactualizado.', error: 'Se perdió la conexión con los datos. Vuelve a abrir la app.' }[S.status];
+  const N = todo(S.me).length, v = VIEWS[S.view](), warn = { loading: 'Cargando los datos…', slow: 'Los datos tardan en llegar. Lo que ves puede estar desactualizado.', error: 'Se perdió la conexión con los datos. Vuelve a abrir la app.', offline: 'Sin conexión. Lo que ves puede estar desactualizado.' }[S.status];
   main.innerHTML = `<div class="top"><div><svg class="logo" viewBox="0 0 786 106" role="img" aria-label="ASCEND"><use href="#logo" width="786" height="106"/></svg><h1>${v.title}</h1><p class="s" style="margin-top:6px">${v.sub}</p></div>${v.act || ''}<div class="tools"><button class="x bell" data-act="dlg:notes" aria-label="Notificaciones: ${N} pendientes">${ic('bell')}${N ? `<i class="num">${N}</i>` : ''}</button><button class="mebtn" data-act="go:perfil" aria-label="Tu perfil">${av(person(S.me))}${person(S.me).photo ? '' : `<i>${ic('cam')}</i>`}</button></div></div>${warn ? `<p class="note" style="margin-bottom:16px">${warn}</p>` : ''}${store?.mode === 'local' && S.view === 'inicio' ? '<p class="note" style="margin-bottom:16px">Modo local: lo que registres queda solo en este navegador.</p>' : ''}<div class="grid">${v.html}</div>`;
   v.after?.(); charts(); main.querySelectorAll('.chips').forEach(c => { const b = c.querySelector('[aria-pressed=true]'); if (b && c.scrollWidth > c.clientWidth) c.scrollLeft = b.offsetLeft - c.offsetLeft - 40; });
 }
@@ -629,11 +675,19 @@ let q; const later = () => { clearTimeout(q); q = setTimeout(() => { if (S.view 
 addEventListener('resize', (() => { let w = innerWidth; return () => { if (innerWidth !== w) { w = innerWidth; charts(); } }; })());
 setInterval(() => document.querySelectorAll('[data-count]').forEach(e => { const l = left(e.dataset.count); if (!l) return render(); units(l).forEach((u, i) => { const [b, t] = e.children[i].children; b.textContent = u[0]; t.textContent = u[1]; }); }), 1000);
 
+/* Si hay una versión nueva publicada, la app se actualiza sola al volver a abrirla, sin interrumpir a quien está escribiendo */
+const build = document.querySelector('meta[name=build]')?.content; let looked = 0;
+document.addEventListener('visibilitychange', async () => {
+  if (document.visibilityState !== 'visible' || store?.mode !== 'cloud' || Date.now() - looked < 60000) return; looked = Date.now();
+  const v = /name="build" content="(\w+)"/.exec(await fetch(location.pathname, { cache: 'no-store' }).then(r => r.text()).catch(() => ''))?.[1];
+  if (v && v !== build && mem.get('build') !== v && !dlg.open && S.view !== 'simular') { mem.set('build', v); location.reload(); }
+});
+
 const hot = window.claude?.hot;
 hot?.snapshot?.(() => ({ view: S.view, who: S.who, me: S.me, dlg: S.dlg && { ...S.dlg, vals: [...dlg.querySelectorAll('input[id]:not([type=file]),select[id]')].map(e => [e.id, e.type === 'checkbox' ? e.checked : e.value]) } }));
 const boot = d => {
   if (VIEWS[d?.view]) S.view = d.view; if (d?.me) S.me = d.me; if (d?.who) S.who = d.who; render(); if (d?.dlg && S.me) openDlg(d.dlg.name, d.dlg.arg, d.dlg.vals);
-  Store.open((c, docs) => { raw[c] = docs; later(); }, s => { S.status = s; later(); }).then(s => { store = s; later(); });
+  Store.open((c, docs) => { raw[c] = docs; later(); }, s => { if (S.status !== s) { S.status = s; later(); } }).then(s => { store = s; later(); });
   Importer.claudeReader().then(r => { reader = r; });
 };
 hot?.ready ? hot.ready(boot) : boot(hot?.data);

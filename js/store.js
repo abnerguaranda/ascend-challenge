@@ -1,7 +1,7 @@
-/* Capa de datos. Dos modos con la misma interfaz:
+/* Capa de datos. Tres modos con la misma interfaz:
    - compartido: base de datos del artefacto de Claude (claude.use("db") y "assets").
-   - local: localStorage de este navegador. No sincroniza con nadie.
-   Para pasar a otra base (por ejemplo Supabase) basta con escribir otro adaptador con set, del, upload, fileUrl y save. */
+   - nube: Supabase, cuando js/config.js tiene su dirección (js/cloud.js). Es el modo de la app publicada en GitHub.
+   - local: localStorage de este navegador. No sincroniza con nadie. */
 (function (root) {
   const COLLS = ['participants', 'measurements', 'activities', 'approvals', 'votes', 'config', 'log', 'progress'];
   const KEY = 'ascend-challenge:v1';
@@ -23,8 +23,14 @@
         if (!/^image\//.test(blob.type) || blob.size > 400000) return null;
         return new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(blob); });
       },
-      async save(name, text) { const a = document.createElement('a'); a.href = URL.createObjectURL(text instanceof Blob ? text : new Blob([text], { type: 'application/json' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); },
+      save: download,
     };
+  }
+  /* Guarda un archivo en el dispositivo. En la app instalada del iPhone se ofrece el menú de compartir, que permite guardar en Fotos o Archivos */
+  async function download(name, text) {
+    const b = text instanceof Blob ? text : new Blob([text], { type: 'application/json' });
+    if (navigator.standalone && navigator.canShare) { const f = new File([b], name, { type: b.type }); if (navigator.canShare({ files: [f] })) try { return await navigator.share({ files: [f] }); } catch (e) { if (e.name === 'AbortError') return; } }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   }
   async function shared(db, emit, onState) {
     const assets = await timeout(root.claude.use('assets').catch(() => null), 8000);
@@ -43,13 +49,15 @@
       async save(name, text) { const dl = await timeout(root.claude.use('downloads').catch(() => null), 8000); if (!dl) throw new Error('Este navegador no permite descargar desde aquí.'); await dl.save({ filename: name, data: text }).catch(e => { if (e.code === 'declined') return; throw new Error('No se pudo guardar el archivo aquí. Prueba desde el navegador de una computadora.'); }); },
     };
   }
+  let cloud = null;
   async function open(emit, onState) {
     let db = null;
     if (root.claude && root.claude.use) db = await timeout(root.claude.use('db').catch(() => null), 15000);
     if (db) return shared(db, emit, onState);
+    const c = root.ASCEND; if (c && c.url && c.key) return cloud = { ...Cloud.open(c, COLLS, emit, onState), save: download };
     const s = local(emit); onState('ready'); return s;
   }
   /* Solo ids propios de la base o imágenes data: guardadas en modo local */
-  const fileUrl = id => !id ? '' : /^data:image\//.test(id) ? id : /^[\w.-]+$/.test(id) ? '/_blob/' + id : '';
+  const fileUrl = id => !id ? '' : /^data:image\//.test(id) ? id : cloud ? cloud.fileUrl(id) : /^[\w.-]+$/.test(id) ? '/_blob/' + id : '';
   root.Store = { open, fileUrl, uid, COLLS };
 })(this);

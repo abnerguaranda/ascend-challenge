@@ -6,8 +6,21 @@ App del reto: 75 puntos de composición corporal y 25 de deporte. HTML, CSS y Ja
 
     python3 -m http.server 8000
 
-Luego entra a http://localhost:8000. Así funciona en **modo local**: los datos quedan solo en ese navegador.
-Publicada como artefacto de Claude usa una base de datos compartida, y ahí se guardan mediciones, votos, fotos y archivos.
+Luego entra a http://localhost:8000. Sin configurar la base funciona en **modo local**: los datos quedan solo en ese navegador.
+
+## Publicarla en GitHub con datos compartidos
+
+GitHub Pages muestra la app. Los registros, fotos y PDF viven en Supabase, porque GitHub Pages no guarda datos.
+
+1. Crea un proyecto en Supabase y corre `supabase/setup.sql` en el editor SQL.
+2. En Authentication, Users, agrega un usuario confirmado con el correo que está en `js/config.js`. Su contraseña es la **clave del grupo**. Usa una larga y no la escribas en ningún archivo.
+3. En Authentication, desactiva el registro de usuarios nuevos.
+4. Pon la dirección del proyecto y la clave pública (publishable) en `js/config.js`, con `live: true`.
+5. En GitHub: Settings, Pages, Deploy from a branch, `main`, carpeta raíz.
+
+En cada publicación sube el número de `build` y de `?v=` en `index.html` con `sh tools/version.sh`. Las apps instaladas se actualizan solas al volver a abrirlas.
+
+La misma app también corre como artefacto de Claude, con su propia base.
 
 ## Archivos
 
@@ -15,7 +28,10 @@ Publicada como artefacto de Claude usa una base de datos compartida, y ahí se g
 |---|---|
 | `js/rules.js` | Fórmulas, topes, repeticiones, podios, desempate y reglas por votar |
 | `js/catalog.js` | Disciplinas, claves de equivalencia y puntos base |
-| `js/store.js` | Guardado de datos. Para usar otra base se agrega un adaptador aquí |
+| `js/store.js` | Guardado de datos: artefacto de Claude, nube o local |
+| `js/cloud.js` | Conexión con Supabase: clave del grupo, registros y archivos |
+| `js/config.js` | Dirección y clave pública de la base |
+| `supabase/setup.sql` | Tablas, permisos y carpeta privada de archivos |
 | `js/importer.js` | Lectura de informes PDF o capturas |
 | `js/charts.js` | Gráficas y figura corporal |
 | `js/app.js` | Pantallas y formularios. Las fechas del reto están en `DEFAULTS` |
@@ -24,7 +40,8 @@ Publicada como artefacto de Claude usa una base de datos compartida, y ahí se g
 ## Privacidad
 
 Aquí va solo el código. No subas mediciones, fotos, PDF ni exportaciones: `.gitignore` bloquea los formatos usuales.
-Elegir quién eres en la app no lleva contraseña. El acceso lo controla con quién se comparte el enlace.
+La base solo responde a quien entra con la clave del grupo. Dentro, elegir quién eres no lleva contraseña: los cuatro pueden ver y editar todo.
+Nunca escribas en el código la clave del grupo ni una clave `secret` o `service_role`.
 
 ## Fuentes de medición
 
