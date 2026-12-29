@@ -117,3 +117,6 @@ dialog .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:600px){.idc.card{flex-direction:column;align-items:stretch;text-align:center}.idb .row{justify-content:center}.slots3 .drop{padding:8px}.idb .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.clock .chips{width:100%}.tile .big{font-size:24px}}
 @media(max-width:900px){nav .deskonly{display:none}}
 .tile .big{font-size:28px}@media(max-width:600px){.tile .big{font-size:24px}}
+.goals4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.goals4 .ind{border:0;padding:14px 16px;border-radius:20px;background:#ffffff0d}
+.cells .tot b{white-space:nowrap}
+@media(max-width:600px){.goals4{grid-template-columns:1fr}.cells{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.45fr)}.cells b{font-size:20px}.cells>.tot{padding:8px 10px}.cells>.tot b{font-size:22px}}
