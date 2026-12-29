@@ -3,7 +3,7 @@
   const C = 'competicion', X = 'expedicion';
   const LEVELS = { 2: ['Básico', '🟢'], 3: ['Intermedio', '🟡'], 5: ['Avanzado', '🔴'], 10: ['Extremo', '⚫'], 15: ['Élite', '🟣'] };
   const D = [
-    ['Running urbano', C, [['5K (3 a menos de 10 km)', 'RUN_3_LT10', 2], ['10K a 15K (hasta antes de media)', 'RUN_10_LT21', 3], ['Media maratón', 'RUN_HALF', 5], ['Maratón (y ultra menor a 50 km)', 'RUN_MARATHON', 10], ['Ultra de 50 km o más', 'RUN_ULTRA50', 15]]],
+    ['Running urbano', C, [['5K (3 a menos de 10 km)', 'RUN_3_LT10', 2], ['10K a 15K (hasta antes de media maratón)', 'RUN_10_LT21', 3], ['Media maratón', 'RUN_HALF', 5], ['Maratón (y ultra menor a 50 km)', 'RUN_MARATHON', 10], ['Ultra de 50 km o más', 'RUN_ULTRA50', 15]]],
     ['Trail running', C, [['3 a 5 km', 'TRAIL_3_5', 2], ['Más de 5 a 10 km', 'TRAIL_GT5_10', 3], ['Más de 10 km, no ultra', 'TRAIL_GT10', 5], ['Ultratrail aprobado', 'TRAIL_ULTRA', 10]]],
     ['HYROX', C, [['Relay', 'HYROX_RELAY', 2], ['Doubles Open', 'HYROX_DOUBLES_OPEN', 3], ['Doubles Pro', 'HYROX_DOUBLES_PRO', 5], ['Singles Open', 'HYROX_SINGLE_OPEN', 5], ['Singles Pro', 'HYROX_SINGLE_PRO', 5]]],
     ['Triatlón', C, [['Supersprint', 'TRI_SUPERSPRINT', 2], ['Sprint', 'TRI_SPRINT', 3], ['Olímpico', 'TRI_OLIMPICO', 5], ['70.3 o media distancia', 'TRI_703', 10], ['Ironman o larga distancia', 'TRI_IRONMAN', 15]]],

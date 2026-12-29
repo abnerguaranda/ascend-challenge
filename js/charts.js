@@ -34,12 +34,6 @@
     };
     el.onpointerleave = hide;
   }
-  /* Medidor de barras, 0 a max */
-  function gauge(v, max, note) {
-    const n = 25, on = v == null ? 0 : Math.round(v / max * n); let s = '';
-    for (let i = 0; i < n; i++) s += `<rect x="96" y="4" width="8" height="24" rx="4" fill="#171b40" opacity="${i < on ? 1 : .2}" transform="rotate(${-90 + i * 180 / (n - 1)} 100 100)"/>`;
-    return `<svg class="gauge" viewBox="0 0 200 116" role="img" aria-label="${v == null ? 'Puntaje total pendiente' : 'Puntaje total ' + fmt(v, 2) + ' de ' + max}">${s}<text x="100" y="88" text-anchor="middle" font-size="${v == null ? 24 : 38}" font-weight="700" fill="#171b40">${v == null ? 'Pendiente' : fmt(v, 2)}</text><text x="100" y="109" text-anchor="middle" font-size="13" font-weight="500" fill="#171b40">${note ? note : `de ${max} puntos`}</text></svg>`;
-  }
   /* Figura propia, de frente y de espalda. Cada músculo toma el color de su zona, porque el equipo mide cinco zonas y no músculos sueltos.
      seg: {bi,bd,t,pi,pd} en % del valor estándar. mode 'muscle' | 'fat'. o: {back, zone, tap} */
   const DELT = 'M200 104C222 104 236 120 236 142C228 146 220 140 214 132C208 124 202 114 200 104Z', UPPER = 'M214 137C224 145 233 149 236 158C238 176 238 190 234 204C226 200 218 184 214 166Z', FORE = 'M225 208C232 212 240 208 243 206C250 226 252 250 249 284L238 286C230 260 225 236 225 208Z';
@@ -61,5 +55,5 @@
     ${zone('t', 'torso')}${zone('bi', 'arm', 1)}${zone('bd', 'arm')}${zone('pi', 'leg', 1)}${zone('pd', 'leg')}
     ${o.back ? '' : `<g class="mk"><path d="M108 233C126 243 174 243 192 233" fill="none" stroke="#fff" stroke-width="3" ${m && m.waist ? '' : 'stroke-dasharray="4 6"'}/><circle cx="168" cy="238" r="6" fill="${m && m.fold ? '#fff' : '#1b2050'}" stroke="#fff" stroke-width="2.5"/></g>`}</svg>`;
   }
-  root.Charts = { line, gauge, figure, fmt, day };
+  root.Charts = { line, figure, fmt, day };
 })(window);
