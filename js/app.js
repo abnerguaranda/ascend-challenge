@@ -236,22 +236,8 @@ async function filmStart() { film.stop?.(); film.stop = null; const c = $('#film
 /* ---------- pantallas ---------- */
 /* ---------- instalar en el teléfono ---------- */
 const LIVE = window.ASCEND || {}, standalone = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
-const scr = body => `<svg viewBox="0 0 150 112" class="scr" aria-hidden="true"><path d="M14 0v94a18 18 0 0 0 18 18h86a18 18 0 0 0 18-18V0" class="f"/>${body}</svg>`;
-const shareIc = (x, y) => `<g transform="translate(${x} ${y})" class="l"><path d="M0-8V4M-4-4l4-4 4 4M-4-1h-3v10H7V-1H4"/></g>`;
-const row = (y, t, on) => `<rect x="24" y="${y}" width="102" height="22" rx="7" class="${on ? 'on' : 'r'}"/><text x="32" y="${y + 14.5}" class="${on ? 'ton' : 't'}">${t}</text>`;
-const HOWTO = {
-  ios: [
-    ['Abre el enlace en Safari', 'Si te llegó por WhatsApp y se abrió en otra parte, cópialo y pégalo en Safari.', () => scr('<rect x="24" y="72" width="102" height="24" rx="12" class="on"/><text x="75" y="87.500" text-anchor="middle" class="ton">ascend-challenge</text><rect x="24" y="12" width="66" height="8" rx="4" class="r"/><rect x="24" y="28" width="102" height="30" rx="8" class="r"/>')],
-    ['Toca Compartir', 'Es el cuadrado con una flecha hacia arriba. Si no lo ves, toca primero los tres puntos (•••) de abajo a la derecha.', () => scr(`<rect x="24" y="14" width="102" height="36" rx="8" class="r"/><rect x="24" y="68" width="70" height="26" rx="13" class="r"/><circle cx="113" cy="81" r="15" class="on"/>${shareIc(113, 80)}`)],
-    ['Elige «Agregar a Inicio»', 'Baja por la lista hasta encontrarlo. En algunos iPhone dice «Añadir a pantalla de inicio».', () => scr(`${row(10, 'Copiar')}${row(38, 'Agregar a Inicio', 1)}<path d="M112 44h10v10h-10zM117 46.500v5M114.500 49h5" class="l"/>${row(66, 'Agregar a favoritos')}`)],
-    ['Toca «Agregar»', 'Si aparece «Abrir como app web», déjalo activado. Así se abre a pantalla completa.', () => scr('<rect x="86" y="8" width="42" height="20" rx="10" class="on"/><text x="107" y="21.500" text-anchor="middle" class="ton">Agregar</text><rect x="24" y="38" width="30" height="30" rx="8" class="ap"/><use href="#mark" x="29" y="44" width="20" height="18" class="mk"/><text x="62" y="57" class="t">ASCEND</text><text x="24" y="91" class="t sm">Abrir como app web</text><rect x="104" y="80" width="24" height="15" rx="7.500" class="on"/><circle cx="120" cy="87.500" r="5.500" class="w"/>')],
-    ['Ábrela desde el botón', 'Busca el icono de ASCEND en tu pantalla de inicio. La primera vez escribe la clave del grupo y elige tu nombre. Después entra directo.', () => scr('<rect x="28" y="16" width="26" height="26" rx="7" class="r"/><rect x="96" y="16" width="26" height="26" rx="7" class="r"/><rect x="28" y="60" width="26" height="26" rx="7" class="r"/><rect x="96" y="60" width="26" height="26" rx="7" class="r"/><rect x="56" y="30" width="38" height="38" rx="10" class="ap"/><use href="#mark" x="62" y="38" width="26" height="22" class="mk"/><text x="75" y="82" text-anchor="middle" class="t">ASCEND</text>')],
-  ],
-  android: [['Abre el enlace en Chrome', 'Es el mismo enlace del grupo.'], ['Toca los tres puntos (⋮)', 'Están arriba a la derecha.'], ['Elige «Agregar a la pantalla principal»', 'También puede decir «Instalar app».'], ['Confirma y ábrela desde el icono', 'La primera vez escribe la clave del grupo y elige tu nombre.']],
-};
-const installSteps = k => `<ol class="inst ${k}">${HOWTO[k].map(([t, s, i], n) => `<li>${i ? i() : ''}<div><b><i class="n num">${n + 1}</i>${t}</b><p class="s">${s}</p></div></li>`).join('')}</ol>`;
-const installBox = () => { const k = S.phone || 'ios'; return `${tabs(k, 'phone', [['ios', 'iPhone'], ['android', 'Android']])}${LIVE.live ? (store?.mode === 'cloud' ? '' : `<p class="note" style="margin-top:14px">La app se instala desde su enlace en GitHub: <a href="${h(LIVE.app)}" target="_blank" rel="noopener">${h(LIVE.app.replace('https://', ''))}</a></p>`) : '<p class="note" style="margin-top:14px">Estos pasos sirven con el enlace de GitHub. Aparecerá aquí cuando la app esté publicada.</p>'}${installSteps(k)}`; };
-const installFold = () => standalone() ? '' : fold('inst', 'phone', 'Ponla como app en tu teléfono', 'Cinco pasos para tener su botón en la pantalla de inicio', installBox());
+const installNote = () => LIVE.live ? (store?.mode === 'cloud' ? '' : `La app se instala desde <a href="${h(LIVE.app)}" target="_blank" rel="noopener">su enlace en GitHub</a>.`) : 'Podrás seguir estos pasos cuando la app esté en su enlace de GitHub.';
+const installCard = () => standalone() ? '' : `<section class="card instc">${orb('phone')}<span class="g"><b>Ponla como app en tu teléfono</b><small>Te guiamos paso a paso para tener su botón en la pantalla de inicio.${installNote() ? ' ' + installNote() : ''}</small></span>${btn('Ver cómo', 'dlg:install', 'soft')}</section>`;
 
 const VIEWS = {
   inicio() {
@@ -265,7 +251,7 @@ const VIEWS = {
       <div class="row">${T.wait ? btn('Ver qué falta confirmar', 'reg') : btn('Proponer un reto', 'dlg:activity')}${btn('Subir medición', 'dlg:measure', 'soft')}</div></div>
       <div class="cutoff"><h2>Fecha de corte</h2><p class="big">${fullDate(c.finalDate)}</p><p class="s">Ese día es la última medición y se cierran los puntos.</p>${count(c.finalDate)}</div></section>
     ${fold('how', 'shield', 'Cómo funciona el reto', 'Medidas, deportes, quién revisa y quién gana', howSteps())}
-    ${installFold()}
+    ${installCard()}
     ${prize(c)}
     <section class="card"><div class="head"><h2>Puntos de los cuatro</h2><button class="link" data-act="go:grupo">Ver el ranking</button></div>${board(all)}</section>
     ${tile('retos', 'Puntos por deportes', `${T.sum} <small>de 25</small>`, T.wait ? `${pts(T.wait)} por confirmar.` : 'Carreras, torneos, montaña y apnea.', 'Ver mis retos', 'run', ticks(25, T.ok, T.wait))}
@@ -442,7 +428,7 @@ const srcField = (q, m) => field('m-src-' + q, 'Fuente: equipo usado', m.src?.[q
 const DLG = {
   who: () => ({ t: '¿Quién eres?', b: `<div class="people">${people().map(p => `<button data-act="me:${p.id}">${av(p)}${h(p.name)}</button>`).join('')}</div><p class="s">Este dispositivo recordará tu elección. Puedes cambiarla en Reglas y ajustes.</p>` }),
   how: () => ({ t: 'Cómo funciona el reto', wide: 1, b: `${howSteps()}<div class="row">${btn('Entendido', 'close')}</div>` }),
-  install: () => ({ t: 'Ponla como app en tu teléfono', wide: 1, b: installBox() }),
+  install: () => ({ t: 'Instala la app', wide: 1, b: Install.view(S.phone || (/Android/.test(navigator.userAgent) ? 'android' : 'ios'), S.step || 0) }),
   notes() { const t = todo(S.me), l = [...raw.log].filter(x => x.by !== S.me).sort((a, b) => b.at - a.at).slice(0, 8); return { t: 'Notificaciones', b: `<h3>Pendientes tuyos</h3>${t.length ? todoList(t) : empty('Estás al día. No tienes nada pendiente.')}<h3>Lo último del grupo</h3>${l.length ? logList(l) : empty('Aquí verás lo que hagan los demás.')}` }; },
   photo(id) { const l = eventOf(id), a = l.find(x => x.id === id); if (!a) return null; const ph = photosOf(l), v = l.filter(x => x.st.k === 'verificar' && x.pid !== S.me); return { t: h(a.name), wide: 1, b: `${ph.map(f => f.pdf ? `<a class="btn soft" href="${h(f.u)}" target="_blank" rel="noopener">Abrir el PDF de ${h(person(f.a.pid).name)}</a>` : `<img class="full" src="${h(f.u)}" alt="Evidencia de ${h(a.name)}">`).join('') || '<p class="mut">No hay foto cargada.</p>'}${l.map(x => linkOf(x.result?.link, 'Ver el enlace de ' + h(person(x.pid).name))).join('')}
     <dl class="facts"><div><dt>Fecha</dt><dd>${a.date ? fullDate(a.date) : 'Por completar'}</dd></div><div><dt>Participaron</dt><dd>${l.map(x => h(person(x.pid).name)).join(', ')}</dd></div><div><dt>Puntos</dt><dd>${a.base}${l.length > 1 ? ' cada uno' : ''}</dd></div></dl>${v.length ? `<div class="row">${v.map(x => btn(`Confirmar a ${h(person(x.pid).name)}`, 'verify:' + x.id, 'sm')).join('')}</div>` : ''}` }; },
@@ -610,7 +596,7 @@ const ACT = {
   withdraw: (_, __, el) => { if (armed(el, 'Toca otra vez para confirmar')) busy(el, async () => { const w = !person(S.me).withdrawn; await put('participants', S.me, { ...doc(S.me), withdrawn: w }); log(w ? 'se retiró del reto' : 'volvió al reto'); closeDlg(); }); },
   simReset() { mem.set('sim:' + S.me, ''); sim = null; S.wz = null; simDraw(); }, simClear(k) { sim.a[k] = sim.b[k] = null; simDraw(); $('#s-a-' + k).focus(); }, simDel(i) { sim.ev.splice(i, 1); if (S.wz?.done) S.wz = null; simDraw(); },
   claude: (_, __, el) => busy(el, async () => { el.textContent = 'Leyendo…'; try { const d = await reader(importFile.img); fill(importFile.slot, d); el.textContent = Object.keys(d).length ? 'Listo, revisa los datos' : 'No encontró datos'; } catch { el.textContent = 'No se pudo leer'; } }),
-  phone(k) { S.phone = k; dlg.open ? openDlg('install') : render(); },
+  phone(k) { S.phone = k; ACT.step(0); }, step(i) { S.step = +i; const t = dlg.querySelector('.tut'); if (!t) return openDlg('install'); const x = document.createElement('div'); x.innerHTML = DLG.install().b; t.replaceWith(x.firstElementChild); dlg.querySelector('.tut-btns .btn:last-child').focus({ preventScroll: true }); },
   lock: (_, __, el) => { if (armed(el, 'Toca otra vez para salir')) store.lock(); },
   /* La copia lleva también las fotos y PDF, para poder pasarla a otra base */
   export: (_, __, el) => busy(el, async () => {

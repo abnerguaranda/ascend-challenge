@@ -1,0 +1,43 @@
+/* Tutorial de instalación. El teléfono mide siempre lo mismo: sus textos no se escalan ni se deforman. */
+.tut{display:grid;grid-template-columns:236px minmax(0,1fr);grid-template-rows:auto 1fr auto auto;column-gap:44px;row-gap:18px;align-items:start}
+.tut>.ph{grid-column:1;grid-row:1/span 4}.tut>:not(.ph){grid-column:2}
+.tut-pick{display:inline-flex;justify-self:start;padding:4px;border-radius:99px;background:#ffffff14}.tut-pick button{min-height:44px;padding:0 20px;border-radius:99px;font-size:15px;font-weight:500;color:var(--mut)}.tut-pick [aria-pressed=true]{background:#fff;color:#0c1130;font-weight:600}
+.tut-tx{align-self:center;display:grid;gap:10px}.tut-tx h3{font-size:26px;line-height:1.2;font-weight:600;letter-spacing:-.01em;text-wrap:balance}.tut-tx p{font-size:17px;line-height:1.5}.tut-tx .tut-n{font-size:15px;font-weight:600;color:var(--tq)}.tut-tx .tut-tip{font-size:15px;color:var(--mut)}
+.tut-prog{display:flex;gap:6px;margin-bottom:16px}.tut-prog i{flex:1;height:5px;border-radius:9px;background:#ffffff26}.tut-prog .on{background:var(--tq)}
+.tut-btns{display:flex;gap:10px}.tut-btns .btn{flex:1;justify-content:center;min-height:50px}.tut-note{font-size:14px;line-height:1.5;color:var(--mut)}
+
+.ph{width:236px;height:472px;padding:7px;border-radius:44px;background:#05070f;box-shadow:0 0 0 1.5px #7c84a8,0 24px 50px -18px #000b;font:400 13px/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Text",Roboto,"Segoe UI",system-ui,sans-serif;letter-spacing:0;user-select:none;-webkit-user-select:none}
+.ph.android{border-radius:32px}.ph.android .ph-scr{border-radius:25px}
+.ph span,.ph em,.ph b,.ph small{letter-spacing:0;font-style:normal}
+.ph-scr{position:relative;height:100%;border-radius:37px;overflow:hidden;background:#101640;color:#111;display:flex;flex-direction:column}
+.ph-isl{position:absolute;z-index:5;top:9px;left:50%;width:66px;height:19px;margin-left:-33px;border-radius:99px;background:#000}
+.ph-time{position:relative;z-index:4;flex:none;display:flex;justify-content:space-between;align-items:center;height:36px;padding:2px 20px 0;color:#fff;font-size:12px}.ph-time b{font-weight:600}.ph-time i{width:20px;height:10px;border-radius:3px;border:1px solid currentColor;box-shadow:inset 0 0 0 1.5px #101640;background:currentColor}
+.ph-page{flex:1;display:flex;flex-direction:column;gap:12px;padding:34px 22px;color:#fff;background:radial-gradient(120% 70% at 20% 0,#2b3a9a,transparent 70%)}.ph-page svg{width:96px;height:13px;margin-bottom:14px}.ph-page b{font-size:19px;font-weight:600}.ph-page i{height:36px;border-radius:12px;background:#ffffff1c}.ph-page .b{background:#ffffff40}
+.ph .g{width:18px;height:18px;flex:none}
+.ph-bar{position:absolute;z-index:3;left:12px;right:12px;bottom:16px;display:flex;gap:7px;align-items:center}.ph-bar.top{position:relative;left:auto;right:auto;bottom:auto;padding:2px 12px 8px}
+.ph-c{width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;background:#f4f5fa;color:#1a1d2b}.ph-c.on{background:#cfd4e4}
+.ph-url{flex:1;height:38px;border-radius:99px;display:grid;place-items:center;background:#f4f5fa;color:#1a1d2b;font-size:11px;font-weight:500;white-space:nowrap}
+.ph-menu{position:absolute;z-index:3;right:12px;bottom:64px;width:178px;padding:6px;border-radius:20px;background:#f8f9fd;box-shadow:0 12px 34px #0008}.ph-menu.up{top:82px;bottom:auto;width:196px;border-radius:14px}
+.ph-li{display:flex;align-items:center;gap:10px;min-height:42px;padding:6px 11px;border-radius:14px;font-size:13px;line-height:1.25;color:#1a1d2b}
+.ph-dim{position:absolute;inset:0;background:#0006}.ph-sheet{position:absolute;z-index:3;left:0;right:0;bottom:0;padding:14px 12px 22px;border-radius:26px 26px 0 0;background:#f1f2f8;display:grid;gap:5px}.ph-sheet .ph-li{background:#fff}
+.ph-hd,.ph-name{display:flex;align-items:center;gap:10px;color:#1a1d2b}.ph-hd{padding:0 4px 9px}.ph-hd>span:last-child,.ph-name>span:last-child{display:grid}.ph b{font-weight:600}.ph small{font-size:11px;color:#626a80}
+.ph-app{flex:none;width:44px;height:44px;border-radius:11px;display:grid;place-items:center;background:radial-gradient(circle at 25% 10%,#33459f,#121a4a 60%,#0c1130);color:#fff}.ph-app svg{width:27px;height:21px}.ph-app.s{width:38px;height:38px;border-radius:9px}.ph-app.s svg{width:23px;height:18px}
+.ph-form{position:absolute;inset:44px 0 0;padding:14px 12px;border-radius:26px 26px 0 0;background:#f1f2f8;color:#1a1d2b;display:flex;flex-direction:column;gap:12px}.ph-fh{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:11.5px;white-space:nowrap;margin-bottom:8px}.ph-fh .ph-c{width:32px;height:32px;background:#fff}.ph-fh .g{width:15px;height:15px}
+.ph-add{padding:8px 11px;border-radius:99px;background:#0a7aff;color:#fff;font-weight:600}.ph-name,.ph-sw{padding:11px 12px;border-radius:16px;background:#fff}.ph-sw{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px;white-space:nowrap}.ph-sw i{flex:none;width:42px;height:25px;border-radius:99px;background:radial-gradient(circle at 29.5px 50%,#fff 10px,#34c759 10.5px)}
+.ph-home{flex:1;display:grid;grid-template-columns:repeat(4,40px);justify-content:space-between;align-content:start;gap:20px 0;padding:22px 16px}.ph-home .ph-app{width:40px;height:40px}.ph-slot{display:grid;grid-template-columns:40px;height:58px;align-content:start;justify-items:center;gap:5px;color:#fff;font-size:10.5px}.ph-slot em{white-space:nowrap}.ph-slot>i,.ph-dock i{width:40px;height:40px;border-radius:11px;background:#ffffff2e}.ph-in{border-radius:12px}
+.ph-dock{display:flex;justify-content:space-between;margin:0 10px 12px;padding:10px;border-radius:26px;background:#ffffff24}.ph-dock i{width:40px;height:40px}
+.ph .v1{background:#ffffff47}.ph .v3{background:#ffffff1f}.ph .v4{background:#ffffff3b}
+.ph-hot{position:relative;box-shadow:0 0 0 3px #12cfa8;z-index:2}.ph-li.ph-hot{background:#d8fff5;font-weight:600}.ph-sheet .ph-li.ph-hot{background:#d8fff5}
+.ph-hot::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 3px #2ef2c8;animation:tutping 1.8s ease-out infinite}
+@keyframes tutping{0%{opacity:.9;transform:scale(1)}80%,100%{opacity:0;transform:scale(1.16)}}
+@media(prefers-reduced-motion:reduce){.ph-hot::after{animation:none;opacity:0}}
+.instc{display:flex;align-items:center;gap:16px}.instc .g{flex:1}.instc .g b,.instc .g small{display:block}.instc .btn{flex:none}
+
+@media(max-width:640px){
+  .tut{grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:14px;justify-items:center}.tut>.ph,.tut>:not(.ph){grid-column:1;grid-row:auto}.tut-pick{justify-self:center}.tut-pick button{min-height:40px}
+  .ph{height:clamp(316px,calc(100dvh - 452px),440px)}.tut-tx{text-align:center;justify-items:center;gap:6px;align-self:start;min-height:128px;align-content:start}.tut-tx h3{font-size:21px}.tut-tx p{font-size:16px;text-wrap:balance}
+  .tut-nav{width:100%;position:sticky;bottom:0;z-index:2;padding:12px 0 14px;margin-bottom:-20px;background:linear-gradient(transparent,#1b2253 14px)}.tut-prog{margin-bottom:12px}.ph-home{gap:8px 0;padding-top:10px}.ph-page{padding-top:22px}
+  .tut:not(.first) .tut-pick{display:none}
+  .instc{flex-wrap:wrap}.instc .g{flex:1 1 180px}.instc .btn{width:100%}
+}
+@media(max-width:640px) and (max-height:700px){.ph{height:316px;zoom:.8}.tut{row-gap:10px}.tut-tx{min-height:112px}.tut-tx h3{font-size:19px}.tut-tx p{font-size:15px}.tut-tx .tut-tip{font-size:14px}}

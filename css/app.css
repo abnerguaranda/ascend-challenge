@@ -154,7 +154,4 @@ h1{display:flex;align-items:center;gap:14px}.badge{width:48px;height:48px;border
 /* ---------- entrada con clave, tutorial de instalación y app a pantalla completa ---------- */
 body.gate .side{display:none}
 .lockc{max-width:420px;margin:12vh auto 0;display:grid;gap:14px;justify-items:start}.lockc .logo{width:150px}.lockc .form{display:grid;gap:12px;width:100%}.lockc label{display:grid;gap:6px;font-size:14px;font-weight:500}.lockc input{width:100%}
-.inst{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:22px 18px}.inst li{display:grid;gap:12px;align-content:start}.inst b{display:flex;gap:9px;align-items:center;margin-bottom:6px}.inst .n{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#2ef2c8;color:#0c1130;font-size:13px;font-style:normal;font-weight:700}
-.scr{width:100%;max-width:220px;border-radius:0 0 22px 22px}.scr .f{fill:#ffffff0d;stroke:#ffffff38;stroke-width:1.5}.scr .r{fill:#ffffff1f}.scr .on{fill:#2ef2c8}.scr .w{fill:#0c1130}.scr .ap{fill:#1b2152;stroke:#2ef2c8;stroke-width:1.2}.scr .mk{color:#fff}.scr text{font:500 9px Poppins,sans-serif}.scr .t{fill:#dfe4ff}.scr .sm{font-size:7.5px}.scr .ton{fill:#0c1130;font-weight:600}.scr .l{fill:none;stroke:#0c1130;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:560px){.inst li{grid-template-columns:120px 1fr;align-items:start}.inst.android li{grid-template-columns:1fr}}
 @media(max-width:900px){main{padding-top:calc(18px + env(safe-area-inset-top))}}
