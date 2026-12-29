@@ -1,0 +1,8 @@
+*.pdf
+ascend-*.json
+*.xlsx
+*.jpg
+*.jpeg
+*.png
+node_modules/
+.DS_Store
